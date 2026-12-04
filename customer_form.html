@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Add new customer</h1><section class="card"><form method="post" class="form-grid">
+<label>Full name *<input name="name" required></label><label>Mobile number<input name="phone" inputmode="tel"></label>
+<label>Joining date<input type="date" name="joining_date" value="{{today or ''}}"></label><label>Total training fee (₹) *<input type="number" name="total_fee" min="0" step="0.01" required></label>
+<label>Driving licence?<select name="license_status"><option>No</option><option>Yes</option><option>Applied</option></select></label>
+<label>Aadhaar note (optional)<input name="aadhaar_note" placeholder="e.g. checked / expiry note"></label><label>PAN note (optional)<input name="pan_note" placeholder="e.g. checked / not provided"></label>
+<label class="full">Other notes<textarea name="notes" rows="3"></textarea></label><div class="full"><button>Save customer</button> <a class="button secondary" href="{{url_for('customer_list')}}">Cancel</a></div></form></section>{% endblock %}

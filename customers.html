@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="title-row"><div><h1>Customers</h1><p class="muted">Search and manage your students.</p></div><a class="button" href="{{url_for('add_customer')}}">+ Add Customer</a></div>
+<form class="search" method="get"><input name="q" value="{{q}}" placeholder="Search by name or phone"><button>Search</button></form>
+<section class="card"><div class="table-wrap"><table><tr><th>Name</th><th>Phone</th><th>Joining</th><th>Total fee</th><th>Paid</th><th>Balance</th><th>Training</th><th></th></tr>
+{% for c in customers %}<tr><td>{{c.name}}</td><td>{{c.phone or '—'}}</td><td>{{c.joining_date}}</td><td>₹{{"%.2f"|format(c.total_fee)}}</td><td>₹{{"%.2f"|format(c.paid)}}</td><td>₹{{"%.2f"|format(c.balance)}}</td><td>{{c.days_done}}/15</td><td><a href="{{url_for('customer_detail',cid=c.id)}}">Manage</a></td></tr>{% else %}<tr><td colspan="8">No matching customers.</td></tr>{% endfor %}</table></div></section>{% endblock %}
